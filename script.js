@@ -4,58 +4,53 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    console.log("=================================");
     console.log("UCHI PARFUM - Script aktif");
-console.log("📦 Total card:", document.querySelectorAll(".card").length);
-console.log("🎯 Total card-header:", document.querySelectorAll(".card-header").length);
-console.log("🗄️ Total card-body:", document.querySelectorAll(".card-body").length);
+    console.log("=================================");
 
-// ========================================
-// BUKA / TUTUP CARD
-// ========================================
 
-document.addEventListener(
-    "click",
-    function (event) {
-        const header = event.target.closest(".card-header");
-        
-        // Bukan header card
-        if (!header) return;
+    // ========================================
+    // CONTAINER UTAMA
+    // ========================================
 
-        // Cari card induknya
-        const card = header.closest(".card");
-        
-        // Cari card-body di dalam card yang sama
-        const body = card?.querySelector(".card-body");
+    // Cari container tempat semua card parfum berada
+    const container =
+        document.querySelector(".container") ||
+        document.querySelector("main") ||
+        document.body;
 
-        // Pastikan card-body ditemukan
-        if (!body) {
-            console.log("Card body tidak ditemukan");
-            return;
-        }
 
-        const icon = header.querySelector(".arrow");
+    // ========================================
+    // CEK JUMLAH CARD
+    // ========================================
 
-        // Buka / tutup drawer
-        body.classList.toggle("open");
+    console.log(
+        "📦 Total card:",
+        container.querySelectorAll(".card").length
+    );
 
-        // Ubah tanda panah
-        if (icon) {
-            icon.textContent = body.classList.contains("open") ? "⌃" : "⌄";
-        }
-        
-        console.log("Card toggled:", body.classList.contains("open"));
-    }
-);
+    console.log(
+        "🎯 Total card-header:",
+        container.querySelectorAll(".card-header").length
+    );
+
+    console.log(
+        "🗄️ Total card-body:",
+        container.querySelectorAll(".card-body").length
+    );
+
+
     // ========================================
     // AMBIL FOOTER
     // ========================================
 
-    const footer = container.querySelector(".footer");
+    const footer =
+        container.querySelector(".footer");
 
 
     // ========================================
     // LEPASKAN FOOTER DULU
-    // Supaya tidak ikut mengganggu urutan card
+    // SUPAYA TIDAK IKUT DIURUTKAN
     // ========================================
 
     if (footer) {
@@ -143,21 +138,30 @@ document.addEventListener(
         function (event) {
 
             const header =
-                event.target.closest(".card-header");
+                event.target.closest(
+                    ".card-header"
+                );
+
 
             // Bukan header card
             if (!header) return;
 
 
+            // Cari card induk
+            const card =
+                header.closest(".card");
+
+
+            // Cari card-body
+            // di dalam card yang sama
             const body =
-                header.nextElementSibling;
+                card?.querySelector(
+                    ".card-body"
+                );
 
 
-            // Pastikan card-body ditemukan
-            if (
-                !body ||
-                !body.classList.contains("card-body")
-            ) {
+            // Kalau tidak ditemukan
+            if (!body) {
 
                 console.log(
                     "Card body tidak ditemukan"
@@ -167,19 +171,26 @@ document.addEventListener(
             }
 
 
+            // Cari tanda panah
             const icon =
-                header.querySelector(".arrow");
+                header.querySelector(
+                    ".arrow"
+                );
 
 
-            // Buka / tutup drawer
-            body.classList.toggle("open");
+            // Buka / tutup
+            body.classList.toggle(
+                "open"
+            );
 
 
             // Ubah tanda panah
             if (icon) {
 
                 if (
-                    body.classList.contains("open")
+                    body.classList.contains(
+                        "open"
+                    )
                 ) {
 
                     icon.textContent = "⌃";
@@ -201,7 +212,9 @@ document.addEventListener(
     // ========================================
 
     const totalProdukElement =
-        document.getElementById("total-produk");
+        document.getElementById(
+            "total-produk"
+        );
 
 
     if (totalProdukElement) {
@@ -217,7 +230,7 @@ document.addEventListener(
     } else {
 
         console.log(
-            "ERROR: #total-produk tidak ditemukan"
+            "INFO: #total-produk tidak ditemukan"
         );
 
     }
@@ -225,87 +238,159 @@ document.addEventListener(
 
     // ========================================
     // SEARCH BAR
-    
-    // Bisa mencari:
-    // - Nama parfum
-    // - Kategori
-    // - Deskripsi
-    // - Dominant notes
-    // - Element notes
     // ========================================
-    document.addEventListener("DOMContentLoaded", function () {
+    //
+    // Bisa mencari:
+    // 1. Nama parfum
+    // 2. Kategori
+    // 3. Deskripsi
+    // 4. Dominant Notes
+    // 5. Element Notes
+    //
+    // ========================================
 
-    const searchInput = document.getElementById("searchInput");
-    const cards = document.querySelectorAll(".card");
-
-    if (!searchInput) {
-        console.log("Search input tidak ditemukan!");
-        return;
-    }
-
-    searchInput.addEventListener("input", function () {
-
-        const keyword = searchInput.value.toLowerCase().trim();
-
-        cards.forEach(function (card) {
-
-            const namaParfum = card
-                .querySelector(".card-info h3")
-                ?.textContent
-                .toLowerCase() || "";
-
-            const isiParfum = card
-                .querySelector(".card-body")
-                ?.textContent
-                .toLowerCase() || "";
-
-            if (
-                namaParfum.includes(keyword) ||
-                isiParfum.includes(keyword)
-            ) {
-                card.style.display = "";
-            } else {
-                card.style.display = "none";
-            }
-
-        });
-
-    });
-
-});
-
-    const input =
-        document.querySelector(
-            ".search-bar input"
+    const searchInput =
+        document.getElementById(
+            "searchInput"
         );
 
 
-    if (input) {
+    // Kalau search input tidak ada
+    if (!searchInput) {
 
-        input.addEventListener(
+        console.log(
+            "INFO: #searchInput tidak ditemukan"
+        );
+
+    } else {
+
+        console.log(
+            "🔎 Search bar aktif"
+        );
+
+
+        searchInput.addEventListener(
             "input",
             function () {
 
-                const value =
+                // Ambil kata yang diketik
+                const keyword =
                     this.value
                         .toLowerCase()
                         .trim();
 
 
+                // Periksa semua card
                 cards.forEach(
                     function (card) {
 
-                        const text =
-                            card.innerText
+
+                        // ========================================
+                        // NAMA PARFUM
+                        // ========================================
+
+                        const namaParfum =
+                            card.querySelector(
+                                ".card-info h3"
+                            )
+                            ?.textContent
+                            .toLowerCase() || "";
+
+
+                        // ========================================
+                        // KATEGORI
+                        // ========================================
+
+                        const kategori =
+                            card.querySelector(
+                                ".kategori"
+                            )
+                            ?.textContent
+                            .toLowerCase() || "";
+
+
+                        // ========================================
+                        // DESKRIPSI
+                        // ========================================
+
+                        const deskripsi =
+                            card.querySelector(
+                                ".deskripsi"
+                            )
+                            ?.textContent
+                            .toLowerCase() || "";
+
+
+                        // ========================================
+                        // DOMINANT NOTES
+                        // ========================================
+
+                        const dominantNotes =
+                            card.querySelector(
+                                ".dominant-notes"
+                            )
+                            ?.textContent
+                            .toLowerCase() || "";
+
+
+                        // ========================================
+                        // ELEMENT NOTES
+                        // ========================================
+
+                        const elementNotes =
+                            card.querySelector(
+                                ".element-notes"
+                            )
+                            ?.textContent
+                            .toLowerCase() || "";
+
+
+                        // ========================================
+                        // SEMUA ISI CARD
+                        // ========================================
+
+                        const semuaIsiCard =
+                            card.textContent
                                 .toLowerCase();
 
 
-                        // Jika kosong
-                        // atau teks ditemukan
-                        if (
-                            value === "" ||
-                            text.includes(value)
-                        ) {
+                        // ========================================
+                        // CEK HASIL PENCARIAN
+                        // ========================================
+
+                        const ditemukan =
+                            keyword === "" ||
+
+                            namaParfum.includes(
+                                keyword
+                            ) ||
+
+                            kategori.includes(
+                                keyword
+                            ) ||
+
+                            deskripsi.includes(
+                                keyword
+                            ) ||
+
+                            dominantNotes.includes(
+                                keyword
+                            ) ||
+
+                            elementNotes.includes(
+                                keyword
+                            ) ||
+
+                            semuaIsiCard.includes(
+                                keyword
+                            );
+
+
+                        // ========================================
+                        // TAMPILKAN / SEMBUNYIKAN CARD
+                        // ========================================
+
+                        if (ditemukan) {
 
                             card.style.display = "";
 
@@ -325,21 +410,36 @@ document.addEventListener(
     }
 
 
-});
-// ==========================
-// SPLASH SCREEN
-// ==========================
+    // ========================================
+    // SPLASH SCREEN
+    // ========================================
 
-window.addEventListener("load", function () {
+    window.addEventListener(
+        "load",
+        function () {
 
-    const splash = document.getElementById("splash-screen");
+            const splash =
+                document.getElementById(
+                    "splash-screen"
+                );
 
-    if (!splash) return;
 
-    setTimeout(function () {
+            if (!splash) return;
 
-        splash.classList.add("hide");
 
-    }, 2000);
+            setTimeout(
+                function () {
+
+                    splash.classList.add(
+                        "hide"
+                    );
+
+                },
+                2000
+            );
+
+        }
+    );
+
 
 });
