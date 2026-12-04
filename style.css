@@ -40,8 +40,11 @@ html, body {
     width: 100%;
     max-width: 390px;
     height: 844px;
-    max-height: 100vh;      /* fallback browser lama */
-    max-height: 100dvh;     /* HP modern: tinggi viewport dinamis */
+    max-height: 100vh;      
+    max-height: 100dvh;     
+
+    /* TAMBAHAN */
+    margin: auto; 
 
     border-radius: 30px;
     overflow: hidden;
@@ -1642,4 +1645,20 @@ html, body {
     .splash-content p {
         font-size: 9.5px;
     }
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    touch-action: manipulation;
+    
+    /* TAMBAHAN UNTUK MENENGAHKAN DI PC */
+    display: flex;
+    justify-content: center; /* Tengah secara horizontal */
+    align-items: center;     /* Tengah secara vertikal */
+    background-color: #1a1a1a; /* (Opsional) Beri warna gelap di luar kotak HP agar kontras */
 }
